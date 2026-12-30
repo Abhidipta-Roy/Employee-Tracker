@@ -1,0 +1,50 @@
+TWO LAPTOPS IN THE SAME OFFICE (no internet needed)
+===================================================
+MAIN LAPTOP     : keeps all data, has the admin screens, can also mark attendance.
+OTHER LAPTOP    : another floor. Marks attendance only. It cannot see records,
+                  employees or photos.
+Both write to the same records at once, so an entry on one laptop and the exit
+on the other are saved together. Both laptops must be on the same Wi-Fi or LAN.
+
+STEP 1 - MAIN LAPTOP
+  1. Double-click  start-office-network-windows.bat  (not start-windows.bat).
+  2. The black window shows an address such as   http://192.168.1.10:8001
+     That is the address for the other laptop. Write it down.
+  3. If Windows Firewall asks about Python, tick "Private networks" and click
+     Allow. (If it never asked and the other laptop cannot connect, allow Python
+     in Windows Defender Firewall > "Allow an app through firewall".)
+  4. Keep the black window open. If this laptop is off, the other laptop cannot
+     mark attendance.
+
+STEP 2 - GIVE THE OTHER LAPTOP PERMISSION
+  1. On the main laptop open http://localhost:8000 > Branches.
+  2. Add a branch, for example "Second floor". A setup code appears (shown once).
+  3. Optional: also add "Main floor" and set up the main laptop the same way
+     (Attendance screen > "Set up this device"), so records show which laptop
+     each entry and exit came from.
+
+STEP 3 - OTHER LAPTOP (needs a webcam; one-time browser setting)
+  Browsers block the camera on office-network addresses unless you allow them:
+  1. In Chrome, type   chrome://flags/#unsafe-treat-insecure-origin-as-secure
+     (in Edge:   edge://flags/#unsafe-treat-insecure-origin-as-secure )
+  2. Set it to Enabled and type the address from step 1, for example
+         http://192.168.1.10:8001
+  3. Click Relaunch.
+  4. Open that address. Click "Set up this device" at the bottom and enter the
+     code from step 2. The screen shows "Branch: Second floor".
+  5. Allow the camera when asked. Staff now click Mark attendance as usual.
+
+KEEP IT WORKING
+  - The main laptop's address must not change. In the office router's settings,
+    give the main laptop a fixed ("reserved") address, or ask your IT person.
+    If the address changes, update the browser setting and set the other laptop up again.
+  - Set the main laptop to never sleep while plugged in.
+  - Only this attendance page is shared. The admin screens (port 8000) cannot be
+    opened from any other computer.
+
+GOOD TO KNOW
+  - Traffic on the office network is not encrypted. That is acceptable on a
+    private office network. Do not use this method over the public internet.
+  - Registration of new employees is done on the main laptop.
+  - To use only one laptop again, start with start-windows.bat.
+  - For offices in different cities, see BRANCH-SETUP.txt.

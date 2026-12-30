@@ -1,0 +1,16 @@
+# Real employee data (face signatures, photos, attendance). NEVER commit this.
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env

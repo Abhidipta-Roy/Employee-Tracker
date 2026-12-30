@@ -1,0 +1,58 @@
+BRANCH SETUP - Kolkata, Bangalore, Chennai, Delhi
+=================================================
+Your main laptop keeps all data. Each branch computer opens a secure link to it
+and can only mark attendance. Records and admin screens stay on the main laptop.
+
+HOW IT WORKS
+  Main laptop, port 8000 : everything (admin). Only this laptop can open it.
+  Main laptop, port 8001 : attendance only. This is the one shared with branches.
+  Branch computers reach port 8001 through Tailscale (a private, encrypted link),
+  so the laptop is never opened to the public internet.
+
+STEP 1 - ON THE MAIN LAPTOP (once)
+  1. Create a free account at tailscale.com and install Tailscale. Sign in.
+  2. Start Employee Tracker (start-windows.bat). Keep the black window open.
+  3. Open Command Prompt and run:   tailscale serve --bg 8001
+     If it asks you to enable HTTPS certificates, agree in the page it opens.
+     If your version does not accept --bg, run   tailscale serve 8001   and keep
+     that window open too.
+  4. Run   tailscale serve status   . It shows an address like
+     https://your-laptop.your-name.ts.net   - this is the branch address.
+     (Give it a try yourself on the laptop first.)
+
+STEP 2 - ADD THE BRANCHES
+  Open http://localhost:8000 > Branches > add Kolkata, Bangalore, Chennai, Delhi.
+  Each gets a setup code, shown only once. Write each one down.
+  (Lost it? Click "New code". The old code then stops working.)
+
+STEP 3 - ON EACH BRANCH COMPUTER (needs a webcam)
+  1. Install Tailscale and sign in with the SAME Tailscale account.
+  2. In Chrome or Edge, open the branch address from step 1.
+  3. Click "Set up this device" at the bottom and enter that branch's code.
+     The screen then shows "Branch: Delhi" (or the branch name).
+  4. Staff stand in front of the camera and click Mark attendance.
+
+REGISTERING EMPLOYEES
+  Registration is done only on the main laptop (Register screen). For staff in
+  other cities, ask them to send one clear, front-facing photo, and use
+  "upload photo" on the Register screen. A live webcam capture on the laptop,
+  for example over a video call, gives better recognition.
+
+KEEP THE MAIN LAPTOP RUNNING
+  If it is off, asleep or offline, no branch can mark attendance.
+  - Windows Settings > Power: set Sleep to "Never" when plugged in, and keep it
+    on charge. Closing the lid must do nothing.
+  - Put a shortcut to start-windows.bat in shell:startup (Win+R) so it starts
+    after a restart. Stop Windows from restarting for updates during office hours.
+  - If a branch cannot connect, staff should note their times. The admin can add
+    them later in Records > "Correct a record".
+
+GOOD TO KNOW
+  - All times use the main laptop's clock (Indian time). Keep it correct.
+  - Records show the branch for each entry and exit. Filter by branch in Records.
+  - A branch setup code works on any computer it is typed into. Give it only to the
+    branch manager, and click "New code" if a computer is lost.
+  - Check Tailscale's current pricing and terms for business use before relying
+    on the free plan; a paid plan may be needed.
+  - Face photos and face data are personal data. Tell staff in every city what
+    is stored, and get their consent.
