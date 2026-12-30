@@ -168,4 +168,4 @@ Tested with a simulated webcam and sample faces: registration, duplicate rejecti
 Released under the [MIT License](LICENSE).
 Face recognition uses [`@vladmandic/face-api`](https://github.com/vladmandic/face-api) (MIT, see [`static/face-api.LICENSE`](static/face-api.LICENSE)) and the model files shipped with it.
 
-Built by **Abhidipta Roy**.
+Built by **Abhidipta Roy**, **Anish Bhuin**, **Serma Hansda**.
